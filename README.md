@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="docs/DeepX-Jarvis-Thumbnail.png" alt="DeepX Jarvis v4.6.3" width="420" />
+<img src="docs/Jarvis-Thumbnail.png" alt="Baby Jarvis v1.0" width="420" />
 
-# DeepX Jarvis (`v4.6.3`)
+# Baby (`v1.0`)
 
 **Live 3D Voice & Screen AI Companion for Android**
 
 [![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026–36)-3DDC84?logo=android&logoColor=white)](#build-from-source)
-[![Version](https://img.shields.io/badge/Release-v4.6.3%20(build%2070)-8B5CF6)](#release-notes)
+[![Version](https://img.shields.io/badge/Release-v1.0-8B5CF6)](#release-notes)
 [![Tests](https://img.shields.io/badge/Unit%20Tests-322%2F322%20passed-16A34A)](#verification)
 
-Kotlin + Jetpack Compose native Android assistant (`ai.skydive.agent`) combining **real-time Gemini Live duplex voice**, **6 Blender Cycles 3D companions**, **universal zero-hardcoding voice screen control**, **on-device OCR/segmentation & LiteRT-LM support**, **SQLite WAL memory**, and a **local loopback MCP bridge**.
+Kotlin + Jetpack Compose native Android assistant (`com.babyai.com`) combining **real-time Gemini Live duplex voice**, **6 Blender Cycles 3D companions**, **universal zero-hardcoding voice screen control**, **on-device OCR/segmentation & LiteRT-LM support**, **SQLite WAL memory**, and a **local loopback MCP bridge**.
 
 </div>
 
@@ -65,7 +65,7 @@ Each companion includes 5 animated `256×256` WebP loops (`idle`, `happy`, `wave
 
 ## Install Guide (Read This First — Android 13–16 & Play Protect)
 
-> **Important:** The warnings below are enforced by **Android OS / Google Play Protect** based on **how the APK is installed**, not bugs in DeepX's code.
+> **Important:** The warnings below are enforced by **Android OS / Google Play Protect** based on **how the APK is installed**, not bugs in Baby's code.
 
 ### Why Google Play Protect Shows `"App blocked to protect your device"`
 On Android phones, Google Play Protect **Enhanced Fraud Protection** automatically blocks APKs installed from **Telegram, WhatsApp, browsers, or file managers** if the APK declares **any** of these 4 permissions:
@@ -76,23 +76,23 @@ On Android phones, Google Play Protect **Enhanced Fraud Protection** automatical
 Because the full **`sideload`** edition declares `Screen Control`, there is **no "Install anyway" button** on that block screen.
 
 ### Why `"Scan apps with Play Protect"` Can Be Greyed Out
-Google Play Protect locks that toggle whenever **any** cellular call or VoIP/mic session (`AudioManager.MODE_IN_COMMUNICATION`) is active — including an active **DeepX Live Voice Call**:
+Google Play Protect locks that toggle whenever **any** cellular call or VoIP/mic session (`AudioManager.MODE_IN_COMMUNICATION`) is active — including an active **Baby Live Voice Call**:
 1. End all phone / WhatsApp / Telegram calls.
-2. Close/stop any active **DeepX Live Voice Call** until the **green mic dot** disappears from the top-right status bar.
+2. Close/stop any active **Baby Live Voice Call** until the **green mic dot** disappears from the top-right status bar.
 3. Open **Play Store → Profile icon → Play Protect → Settings gear → Turn off "Scan apps with Play Protect"**.
-4. Install **`DeepX-Jarvis-v4.6.3.apk`** (allow *"Install unknown apps"* from your source if asked).
+4. Install **`baby-sideload-debug.apk`** (allow *"Install unknown apps"* from your source if asked).
 5. *(Recommended)* Turn **Scan apps with Play Protect** back **ON** afterward.
 
 ### Why `"Restricted setting"` / Missing `⋮` Three Dots Happens on Android 13–16
 Android checks `PackageInstaller.PackageSource` and hides the top-right **`⋮ → Allow restricted settings`** menu in **App info** until you trigger the block once:
-1. Open **Settings → Accessibility** *(on Oppo/Realme/OnePlus: Settings → Additional settings → Accessibility → Downloaded apps)* → **Deepx Screen Control**.
+1. Open **Settings → Accessibility** *(on Oppo/Realme/OnePlus: Settings → Additional settings → Accessibility → Downloaded apps)* → **Baby Screen Control**.
 2. Tap the switch **once** → Android shows **"Restricted setting"** → tap **OK**.
-3. Open **Deepx App info** → tap **`⋮` (top right) → Allow restricted settings** → confirm PIN/fingerprint.
-4. Return to **Accessibility → Deepx Screen Control** and toggle it **ON**.
+3. Open **Baby App info** → tap **`⋮` (top right) → Allow restricted settings** → confirm PIN/fingerprint.
+4. Return to **Accessibility → Baby Screen Control** and toggle it **ON**.
 
 > On some **Android 15/16** OEM builds, the `⋮` menu is hidden entirely for raw file-manager sideloads. In that case, uninstall and install via a Play Store session installer (e.g., **SAI** or **APKMirror Installer**) or via computer:
 > ```bash
-> adb install -r DeepX-Jarvis-v4.6.3.apk
+> adb install -r baby-sideload-debug.apk
 > ```
 
 ---
@@ -103,7 +103,7 @@ Defined in [`app/build.gradle.kts`](app/build.gradle.kts):
 
 | Flavor | Screen Control / Accessibility | SMS / Notification Reader | Best For |
 | --- | --- | --- | --- |
-| **`sideload`** | Yes | Yes | Full autonomous phone control (`DeepX-Jarvis-v4.6.3.apk`) |
+| **`sideload`** | Yes | Yes | Full autonomous phone control (`baby-sideload-debug.apk`) |
 | **`voiceLite`** | No | No | Direct WhatsApp/Telegram sharing with zero Play Protect EFP or Restricted Settings blocks |
 | **`playStore`** | No | No | Google Play AAB compliance (bundles 16 KB-aligned `liblitertlm_jni.so`) |
 
@@ -172,14 +172,12 @@ app/src/test/        # 57 JUnit + Robolectric test suites (322 tests)
 
 ## Release Notes
 
-### `v4.6.3` (`versionCode = 70`)
+### `v1.0`
 - Added **3-Step Unlock** helper right under Screen Control on Permissions screen and routed Automation Studio restricted-permission hints directly to it.
 - Reordered Settings → Permissions so **Screen Control (Accessibility)** appears above **Restricted Setting Help (Android 13+)**, and changed the dialog's primary button to **1. Open Screen Control** (plus Oppo/Realme/OnePlus menu path).
 - Fixed permanently-denied runtime permission taps (`Microphone`, `Notifications`, `Contacts`, `Phone Calls`, `Direct SMS`) to open **App info → Permissions** with a toast instead of failing silently.
 - Added Android 14+ Selected Photos Access (`READ_MEDIA_VISUAL_USER_SELECTED`) to `sideload/AndroidManifest.xml` and `PermissionChecker.kt`.
 - Updated stale `app-sideload-release.apk` / `app-voiceLite-release.apk` labels inside the unlock dialog.
-
-See [`RELEASE-4.6.3.md`](RELEASE-4.6.3.md) for full release notes and SHA-256 checksums.
 
 ---
 
@@ -189,7 +187,7 @@ Latest build (`./gradlew testSideloadDebugUnitTest testSideloadReleaseUnitTest a
 - `testSideloadDebugUnitTest`: **57 suites, 322 tests, 0 failures, 0 errors, 0 skipped**
 - `testSideloadReleaseUnitTest`: **57 suites, 322 tests, 0 failures, 0 errors, 0 skipped**
 - `lintVitalSideloadRelease` + `minifySideloadReleaseWithR8` + `assembleSideloadRelease`: **BUILD SUCCESSFUL**
-- `zipalign -c -P 16 -v 4 DeepX-Jarvis-v4.6.3.apk`: **Verification successful** (all 4 ABIs: `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`)
+- `zipalign -c -P 16 -v 4 baby-sideload-debug.apk`: **Verification successful** (all 4 ABIs: `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`)
 - `apksigner`: Valid v2 signature (built with local Android debug certificate; `testOnly` and `debuggable` are not set).
 
 > **Note:** Tested via JUnit/Robolectric unit tests and static APK verification (`aapt2`, `zipalign`, `apksigner`). Not yet live-tested across physical Android 15/16 devices from every OEM.
